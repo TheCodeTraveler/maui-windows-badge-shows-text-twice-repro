@@ -6,7 +6,7 @@ using Rect = Windows.Foundation.Rect;
 
 namespace Repro;
 
-// Only for CI: writes which text blocks show the item's text, to the file in REPRO_LOG
+// Only for CI: writes which text blocks show the item's text and where the badge is, to the file in REPRO_LOG
 static class Probe
 {
 	public static async Task Report(Microsoft.Maui.Controls.Window window, string reproCase)
@@ -29,6 +29,11 @@ static class Probe
 			{
 				Write($"ANCESTOR {++depth} {element.GetType().Name} name='{element.Name}'");
 			}
+		}
+
+		foreach (var badge in FindAll<InfoBadge>(root))
+		{
+			Write($"BADGE width={Number(badge.ActualWidth)} height={Number(badge.ActualHeight)} bounds={Bounds(badge, root)}");
 		}
 
 		Write("READY");

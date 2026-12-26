@@ -43,7 +43,7 @@ static class Probe
 
 		for (DependencyObject current = element; current is UIElement ancestor; current = VisualTreeHelper.GetParent(current))
 		{
-			if (ancestor.Visibility is Visibility.Collapsed || ancestor.Opacity is 0)
+			if (ancestor.Visibility is Microsoft.UI.Xaml.Visibility.Collapsed || ancestor.Opacity is 0)
 			{
 				return false;
 			}

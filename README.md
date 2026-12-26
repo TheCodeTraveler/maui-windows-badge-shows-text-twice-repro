@@ -1,5 +1,7 @@
 # .NET MAUI: on Windows a ToolbarItem with a badge and no icon shows its text twice
 
+Reported as [dotnet/maui#42505](https://github.com/dotnet/maui/issues/42505).
+
 ```csharp
 var item = new ToolbarItem { Text = "Notes", BadgeText = "3" };
 ```
